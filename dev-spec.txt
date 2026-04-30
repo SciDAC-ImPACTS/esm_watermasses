@@ -3,7 +3,11 @@
 
 # Base
 python >=3.9
+cartopy
 fastjmd95
+geojson
+jupyterlab
+matplotlib
 nco
 netcdf4
 numpy
