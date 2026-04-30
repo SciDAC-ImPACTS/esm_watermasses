@@ -310,7 +310,7 @@ def _sort_edges(edges, verticesOnEdge, edgesOnVertex):
             index_sorted.append(-1)
 
         # Append edge and remove from running edgeList
-        index_sorted.append(int(np.where(edges == edge)[0]))
+        index_sorted.append(int(np.where(edges == edge)[0][0]))
         edgeList = edgeList[edgeList != edge]
 
     # Convert to numpy array
