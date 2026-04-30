@@ -1,0 +1,55 @@
+# Parameters for parsing transects from regions in POP mesh gx1v6.
+#
+# Each region that gets processed in transect-tools requires a complete entry.
+#
+# Usage:
+#
+# Region Name: (identical to region mask file)
+#   seed: index along region boundary to begin sorting
+#   transects:
+#     Transect Name: {
+#       segmentIndexes: range of segment indexes [start, stop],
+#       reverseOrder: flip the transect array (True/False),
+#       changeSign: change the edge velocity sign (True/False),
+#     }
+#
+
+# ------ Labrador Sea ---------------------------------------------------------------
+Labrador Sea:
+  seed: 0
+  transects:
+    OSNAP West:           {segmentIndexes: [  2,  33], reverseOrder: 0, changeSign: 0}
+    Davis Strait:         {segmentIndexes: [ 62,  73], reverseOrder: 1, changeSign: 1}
+    Hudson Bay:           {segmentIndexes: [101, 107], reverseOrder: 1, changeSign: 1}
+
+# ------ Irminger-Iceland Basins ----------------------------------------------------
+Irminger-Iceland Basins:
+  seed: 0
+  transects:
+    OSNAP East:           {segmentIndexes: [  0,  53], reverseOrder: 1, changeSign: 0}
+    Denmark Strait:       {segmentIndexes: [ 98, 110], reverseOrder: 0, changeSign: 1}
+    Iceland-Faroe Ridge:  {segmentIndexes: [127, 150], reverseOrder: 0, changeSign: 1}
+
+# ------ Nordic Seas ----------------------------------------------------------------
+Nordic Seas:
+  seed: 0
+  transects:
+    Denmark Strait:       {segmentIndexes: [216, 228], reverseOrder: 0, changeSign: 0}
+    Iceland-Faroe Ridge:  {segmentIndexes: [245, 268], reverseOrder: 0, changeSign: 0}
+    Fram Strait:          {segmentIndexes: [ 87, 107], reverseOrder: 1, changeSign: 1}
+    Barents Sea:          {segmentIndexes: [ 50,  73], reverseOrder: 1, changeSign: 1}
+    North Sea:            {segmentIndexes: [  1,  11], reverseOrder: 1, changeSign: 1}
+
+# ------ Irminger Sea ---------------------------------------------------------------
+Irminger Sea:
+  seed: 27
+  transects: 
+    OSNAP East-Reykjanes: {segmentIndexes: [  2,  42], reverseOrder: 1, changeSign: 0}
+    Denmark Strait:       {segmentIndexes: [ 87,  99], reverseOrder: 0, changeSign: 1}
+
+# ------ Iceland-Rockall ------------------------------------------------------------
+Iceland-Rockall:
+  seed: 0
+  transects:
+    Reykjanes-OSNAP East: {segmentIndexes: [  0,  57], reverseOrder: 1, changeSign: 0}
+    Iceland-Faroe Ridge:  {segmentIndexes: [ 69,  92], reverseOrder: 0, changeSign: 1}

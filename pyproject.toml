@@ -1,0 +1,48 @@
+[project]
+name = "esm_watermasses"
+dynamic = ["version"]
+authors = [
+    { name="Ben Moore-Maley", email="bmoorema@lanl.gov" },
+]
+description = "A water mass analysis package for gridded ocean and atmospheric data and Earth system model output"
+license = {file = "LICENSE"}
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    # these are only for searching/browsing projects on PyPI
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+
+    "License :: OSI Approved :: BSD-3 License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+]
+
+dependencies = [
+    "fastjmd95",
+    "netcdf4",
+    "numpy",
+    "pop-tools",
+    "pyremap",
+    "pyyaml",
+    "scipy",
+    "tqdm",
+    "xarray",
+]
+
+[build-system]
+requires = ["setuptools>=60"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+exclude = ["examples"]
+
+[tool.setuptools.dynamic]
+version = { attr = "esm_watermasses.version.__version__" }
+
+[project.scripts]
+esm_watermasses = "esm_watermasses.__main__:main"

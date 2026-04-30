@@ -1,0 +1,68 @@
+# Parameters for parsing transects from regions in MPAS mesh oRRS18to6v3.
+#
+# Each region that gets processed in transect-tools requires a complete entry.
+#
+# Usage:
+#
+# Region Name: (identical to region mask file)
+#   reverseOrder: flip each sorted segment array before naming (list of True/False)
+#   transects:
+#     Transect Name: {
+#       segmentIndexes: (list of segment indexes in order)},
+#       changeSign: change the edge velocity sign (True/False),
+#     }
+#
+
+# ------ Atlantic Ocean -----------------------------------------
+Atlantic Ocean:
+  reverseOrder: [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0]
+  transects:
+    SAMBA:                {segmentIndexes: [8]       , changeSign: 0}
+    Barents Sea:          {segmentIndexes: [10, 4]   , changeSign: 1}
+    Lancaster Sound:      {segmentIndexes: [0]       , changeSign: 1}
+    Jones Sound:          {segmentIndexes: [7]       , changeSign: 1}
+    Skagerrak:            {segmentIndexes: [9]       , changeSign: 1}
+    Strait of Gibraltar:  {segmentIndexes: [5]       , changeSign: 1}
+    Fram Strait:          {segmentIndexes: [1]       , changeSign: 1}
+    Nares Strait:         {segmentIndexes: [11]      , changeSign: 1}
+    Hudson Bay:           {segmentIndexes: [6, 3, 2] , changeSign: 1}
+
+# ------ Labrador Sea ----------------------------------------------
+Labrador Sea:
+  reverseOrder: [0, 0, 0, 1, 0]
+  transects:
+    OSNAP West:           {segmentIndexes: [0]       , changeSign: 0}
+    Davis Strait:         {segmentIndexes: [1]       , changeSign: 1}
+    Hudson Bay:           {segmentIndexes: [4, 3, 2] , changeSign: 1}
+
+# ------ Irminger-Iceland Basins -----------------------------------
+Irminger-Iceland Basins:
+  reverseOrder: [1, 0, 1, 0, 0, 0]
+  transects:
+    OSNAP East:           {segmentIndexes: [0, 1]    , changeSign: 0}
+    Denmark Strait:       {segmentIndexes: [5]       , changeSign: 1}
+    Iceland-Faroe Ridge:  {segmentIndexes: [3, 2, 4] , changeSign: 1}
+
+# ------ Nordic Seas -----------------------------------------------
+Nordic Seas:
+  reverseOrder: [0, 0, 0, 0, 1, 0, 0, 0, 0]
+  transects:
+    Denmark Strait:       {segmentIndexes: [7]       , changeSign: 0}
+    Iceland-Faroe Ridge:  {segmentIndexes: [5, 4, 6] , changeSign: 0}
+    Fram Strait:          {segmentIndexes: [0]       , changeSign: 1}
+    Barents Sea:          {segmentIndexes: [8, 1]    , changeSign: 1}
+    North Sea:            {segmentIndexes: [2, 3]    , changeSign: 1}
+
+# ------ Irminger Sea ----------------------------------------------
+Irminger Sea:
+  reverseOrder: [0, 0]
+  transects: 
+    OSNAP East-Reykjanes: {segmentIndexes: [0]       , changeSign: 0}
+    Denmark Strait:       {segmentIndexes: [1]       , changeSign: 1}
+
+# ------ Iceland-Rockall -------------------------------------------
+Iceland-Rockall:
+  reverseOrder: [1, 0, 1, 0, 0]
+  transects:
+    Reykjanes-OSNAP East: {segmentIndexes: [0, 1]    , changeSign: 0}
+    Iceland-Faroe Ridge:  {segmentIndexes: [3, 2, 4] , changeSign: 1}

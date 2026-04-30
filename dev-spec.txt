@@ -1,0 +1,21 @@
+# This file may be used to create an environment using:
+# $ conda create --name <env> --file <this file>
+
+# Base
+python >=3.9
+fastjmd95
+nco
+netcdf4
+numpy
+pop-tools
+pyremap
+pyyaml
+scipy
+tqdm
+xarray
+
+# Building
+setuptools >=60
+
+# Development
+pip

@@ -1,0 +1,338 @@
+# Variable metadata definitions
+#
+# ---------- Coordinate names -----------------------------------------------------------
+# ---------------------------------------------------------------------------------------
+coordinates:
+  lonCell:  # Cell center longitude
+    MPAS  : {name : lonCell , dims : nCells , conversion : deg}
+    POP   : {name : TLONG , dims : [nlat , nlon]}
+    units : deg
+  latCell:  # Cell center latitude
+    MPAS  : {name : latCell , dims : nCells , conversion : deg}
+    POP   : {name : TLAT , dims : [nlat , nlon]}
+    units : deg
+  lonEdge:  # Edge midpoint longitude
+    MPAS  : {name : lonEdge , dims : nEdges , conversion : deg}
+    POP   : {name : ULONG , dims : [nlat , nlon]}
+    units : deg
+  latEdge:  # Edge midpoint latitude
+    MPAS  : {name : latEdge , dims : nEdges , conversion : deg}
+    POP   : {name : ULAT , dims : [nlat , nlon]}
+    units : deg
+  lonVertex:  # Vertex longitude
+    MPAS  : {name : lonVertex , dims : nVertices , conversion : deg}
+    units : deg
+  latVertex:  # Vertex latitude
+    MPAS  : {name : latVertex , dims : nVertices , conversion : deg}
+    units : deg
+  latMOC:  # MOC latitude
+    MPAS  : {name : binBoundaryMocStreamfunction , dims : nMOCBins, conversion: deg}
+    POP   : {name : lat_aux_grid , dims : nMOCBins}
+    units : deg
+    type  : ocean
+  dxEdge:  # Edge length
+    POP   : {name : DXT , dims : [nlat , nlon] , conversion : 0.01}
+    units : m
+  dyEdge:  # Edge length
+    POP   : {name : DYT , dims : [nlat , nlon] , conversion : 0.01}
+    units : m
+  dvEdge:  # Edge length
+    MPAS  : {name : dvEdge , dims : nEdges}
+    units : m
+  areaCell:  # Primary grid cell area
+    MPAS  : {name : areaCell , dims : nCells}
+    POP   : {name : TAREA , dims : [nlat , nlon] , conversion : 0.0001}
+    units : m2
+  angle:  # x,y angle relative to zonal/meridional
+    POP   : {name : ANGLE , dims : [nlat , nlon]}
+    units : rad
+  refBottomDepth:  # Vertical level bottom depth
+    MPAS  : {name : refBottomDepth , dims : nVertLevels}
+    POP   : {name : z_w_bot , dims : nVertLevels , conversion : 0.01}
+    units : m
+  layerThickness:  # Vertical layer thickness
+    POP   : {name : dz , dims : nVertLevels , conversion : 0.01}
+    units : m
+  nCells:  # Cell index
+    MPAS  : {name : nCells , dims : nCells}
+    units : zero_start_index
+  nEdges:  # Edge index
+    MPAS  : {name : nEdges , dims : nEdges}
+    units : zero_start_index
+  nVertices:  # Vertex index
+    MPAS  : {name : nVertices , dims : nVertices}
+    units : zero_start_index
+  nVertLevels:  # Vertical level index
+    MPAS  : {name : nVertLevels , dims : nVertLevels}
+    units : zero_start_index
+  edgesOnCell:  # Edges bounding each cell
+    MPAS  : {name : edgesOnCell , dims : [nCells, maxEdges]}
+    units : zero_start_index
+  cellsOnEdge:  # Cells that straddle each edge
+    MPAS  : {name : cellsOnEdge , dims : [nEdges, TWO]}
+    units : zero_start_index
+  verticesOnEdge:  # Vertices at each edge end
+    MPAS  : {name : verticesOnEdge , dims : [nEdges, TWO]}
+    units : zero_start_index
+  edgesOnVertex:  # Edges that share a vertex
+    MPAS  : {name : edgesOnVertex , dims : [nVertices, THREE]}
+    units : zero_start_index
+  maxLevelCell:  # Max number of vertical levels at each cell
+    MPAS  : {name : maxLevelCell , dims : nCells}
+    units : n_levels
+#
+# ---------- Variable names -------------------------------------------------------------
+# ---------------------------------------------------------------------------------------
+variables:
+  layerThickness:  # Vertical layer thickness
+    MPAS  : {name : layerThickness}
+    units : m
+  barotropicStreamFunction:  # Barotropic streamfunction
+    POP   : {name : BSF}
+    units : Sv
+  seaSurfaceHeight:  # Sea surface height
+    MPAS  : {name : pressureAdjustedSSH}
+    POP   : {name : SSH , conversion : 0.01}
+    units : m
+  mixedLayerDepth:  # Mixed layer depth (density)
+    MPAS  : {name : dThreshMLD}
+    POP   : {name : HMXL_DR , conversion : 0.01}
+    units : m
+  iceFraction:  # Sea ice cell area fraction
+    MPAS  : {name : iceAreaCell}
+    POP   : {name : IFRAC}
+    units : fraction
+    type  : seaice
+  iceVolume:  # Sea ice volume
+    MPAS  : {name : iceVolumeCell}
+    units : m3
+    type  : seaice
+  windStressZonal:  # Zonal wind stress
+    MPAS  : {name : windStressZonal}
+    units : N/m2
+  windStressMeridional:  # Meridional wind stress
+    MPAS  : {name : windStressMeridional}
+    units : N/m2
+  density:  # Potential density
+    MPAS  : {name : potentialDensity}
+    POP   : {name : PD , conversion : 1000}
+    units : kg/m3
+  temperature:  # Potential temperature
+    MPAS  : {name : activeTracers_temperature}
+    POP   : {name : TEMP}
+    units : degC
+  salinity:  # Salinity
+    MPAS  : {name : activeTracers_salinity}
+    POP   : {name : SALT}
+    units : unitless
+  velocityZonalResolved:  # Zonal velocity
+    MPAS  : {name : velocityZonal}
+    POP   : {name : UVEL , conversion : 0.01}
+    units : m/s
+  velocityMeridionalResolved:  # Meridional velocity
+    MPAS  : {name : velocityMeridional}
+    POP   : {name : VVEL , conversion : 0.01}
+    units : m/s
+  velocityZonalGM:  # Zonal GM bolus velocity
+    MPAS  : {name : GMBolusVelocityZonal}
+    POP   : {name : UISOP , conversion : 0.01}
+    units : m/s
+  velocityMeridionalGM:  # Meridional GM bolus velocity
+    MPAS  : {name : GMBolusVelocityMeridional}
+    POP   : {name : VISOP , conversion : 0.01}
+    units : m/s
+  velocityZonalSubmeso:  # Submeso velocity in grid-x direction
+    POP   : {name : USUBM , conversion : 0.01}
+    units : m/s
+  velocityMeridionalSubmeso:  # Submeso velocity in grid-y direction
+    POP   : {name : VSUBM , conversion : 0.01}
+    units : m/s
+  velocityNormalResolved:  # Horz. velocity (normal edge)
+    MPAS  : {name : normalVelocity}
+    units : m/s
+  velocityNormalGM:  # Horz. GM velocity (normal edge)
+    MPAS  : {name : normalGMBolusVelocity}
+    units : m/s
+  velocityNormalSubmeso:  # Horz. Submeso velocity (normal edge)
+    units : m/s
+  mocResolved:  # MOC streamfunction by region
+    MPAS  : {name : mocStreamvalLatAndDepthRegion}
+    units : Sv
+  mocGM:  # MOC GM streamfunction by region
+    MPAS  : {name : mocStreamvalLatAndDepthRegionGM}
+    units : Sv
+  mocTotal:  # MOC total streamfunction by region
+    POP   : {name : MOC}
+    units : Sv
+  mocDensity:  # MOC streamfunction by region in density coordinates
+    units : Sv
+  totalHeatFlux:  # Total surface heat flux
+    POP   : {name : SHF}
+    units : W/m2
+    wmt : heat
+  radHeatFlux:  # Radiative heat flux (SW+LW)
+    units : W/m2
+    wmt : heat
+  shortWaveHeatFlux:  # Short wave radiation flux
+    MPAS  : {name : shortWaveHeatFlux}
+    POP   : {name : SHF_QSW}
+    units : W/m2
+    ctgy  : radHeatFlux
+    wmt : heat
+  longWaveUpHeatFlux:  # Upward long wave heat flux
+    MPAS  : {name : longWaveHeatFluxUp}
+    POP   : {name : LWUP_F}
+    units : W/m2
+    ctgy  : radHeatFlux
+    wmt : heat
+  longWaveDownHeatFlux:  # Downward long wave heat flux
+    MPAS  : {name : longWaveHeatFluxDown}
+    POP   : {name : LWDN_F}
+    units : W/m2
+    ctgy  : radHeatFlux
+    wmt : heat
+  latentHeatFlux:  # Latent heat flux
+    MPAS  : {name : latentHeatFlux}
+    units : W/m2
+    wmt : heat
+  sensibleHeatFlux:  # Sensible heat flux
+    MPAS  : {name : sensibleHeatFlux}
+    POP   : {name : SENH_F}
+    units : W/m2
+    wmt : heat
+  seaIceHeatFlux:  # Sea ice heat flux
+    MPAS  : {name : seaIceHeatFlux}
+    POP   : {name : MELTH_F}
+    units : W/m2
+    wmt : heat
+  totalFWFlux:  # Total surface freshwater flux
+    POP   : {name : SFWF}
+    units : kgFW/m2s
+    wmt : FW
+  evaporationFWFlux:  # Evaporation flux
+    MPAS  : {name : evaporationFlux}
+    POP   : {name : EVAP_F}
+    units : kgFW/m2s
+    wmt : FW
+  precipitationFWFlux:  # Precipitation flux (rain+snow)
+    POP   : {name : PREC_F}
+    units : kgFW/m2s
+    wmt : FW
+  runoffFWFlux:  # Runoff flux (rivers+landice)
+    units : kgFW/m2s
+    wmt : FW
+  rainFWFlux:  # FW flux from rain
+    MPAS  : {name : rainFlux}
+    units : kgFW/m2s
+    ctgy  : precipitationFWFlux
+    wmt : FW
+  snowFWFlux:  # FW flux from snow
+    MPAS  : {name : snowFlux}
+    units : kgFW/m2s
+    ctgy  : precipitationFWFlux
+    wmt : FW
+  riverRunoffFWFlux:  # FW flux from river runoff
+    MPAS  : {name : riverRunoffFlux}
+    POP   : {name : ROFF_F}
+    units : kgFW/m2s
+    ctgy  : runoffFWFlux
+    wmt : FW
+  iceRunoffFWFlux:  # FW flux from ice runoff
+    MPAS  : {name : iceRunoffFlux}
+    POP   : {name : IOFF_F}
+    units : kgFW/m2s
+    ctgy  : runoffFWFlux
+    wmt : FW
+  seaIceFWFlux:  # FW flux from sea ice
+    MPAS  : {name : seaIceFreshWaterFlux}
+    POP   : {name : MELT_F}
+    units : kgFW/m2s
+    wmt : FW
+  seaIceSalinityFlux:  # Salinity flux from sea ice
+    MPAS  : {name : seaIceSalinityFlux}
+    POP   : {name : SALT_F}
+    units : kgSALT/m2s
+    wmt : salt
+  salinityRestoring:  # Salinity flux due to restoring
+    MPAS  : {name : salinitySurfaceRestoringTendency}
+    POP   : {name : SFWF_WRST}
+    units : m/s
+    wmt : salinity
+  tempHorzAdvFlux:  # Temperature Horizontal Advection Edge Flux
+    MPAS  : {name : activeTracerHorizontalAdvectionEdgeFlux_temperatureHorizontalAdvectionEdgeFlux}
+    units : degC.m/s
+  tempHorzAdvTend:  # Temperature Horizontal Advection Tendency
+    MPAS  : {name : activeTracerHorizontalAdvectionTendency_temperatureHorizontalAdvectionTendency}
+    units : degC/s
+    ctgy  : tempAdvTend
+  tempVertAdvTend:  # Temperature Vertical Advection Tendency
+    MPAS  : {name : activeTracerVerticalAdvectionTendency_temperatureVerticalAdvectionTendency}
+    units : degC/s
+    ctgy  : tempAdvTend
+  tempHorzMixTend:  # Temperature Horizontal Mixing Tendency
+    MPAS  : {name : activeTracerHorMixTendency_temperatureHorMixTendency}
+    units : degC/s
+    ctgy  : tempMixTend
+  tempVertMixTend:  # Temperature Vertical Mixing Tendency
+    MPAS  : {name : activeTracerVertMixTendency_temperatureVertMixTendency}
+    units : degC/s
+    ctgy  : tempMixTend
+  tempNonlocalTend:  # Temperature Nonlocal Tendency
+    MPAS  : {name : activeTracerNonLocalTendency_temperatureNonLocalTendency}
+    units : degC/s
+    ctgy  : tempMixTend
+  tempSurfFluxTend:  # Temperature Surface Flux Tendency
+    MPAS  : {name : activeTracerSurfaceFluxTendency_temperatureSurfaceFluxTendency}
+    units : degC/s
+    ctgy  : tempSurfTend
+  tempFrazilTend:  # Temperature Frazil Tendency
+    MPAS  : {name : frazilTemperatureTendency}
+    units : degC/s
+    ctgy  : tempSurfTend
+  tempShortWavTend:  # Temperature Short Wave Tendency
+    MPAS  : {name : temperatureShortWaveTendency}
+    units : degC/s
+    ctgy  : tempSurfTend
+  salHorzAdvFlux:  # Salinity Horizontal Advection Edge Flux
+    MPAS  : {name : activeTracerHorizontalAdvectionEdgeFlux_salinityHorizontalAdvectionEdgeFlux}
+    units : m/s
+  salHorzAdvTend:  # Salinity Horizontal Advection Tendency
+    MPAS  : {name : activeTracerHorizontalAdvectionTendency_salinityHorizontalAdvectionTendency}
+    units : 1/s
+    ctgy  : salAdvTend
+  salVertAdvTend:  # Salinity Vertical Advection Tendency
+    MPAS  : {name : activeTracerVerticalAdvectionTendency_salinityVerticalAdvectionTendency}
+    units : 1/s
+    ctgy  : salAdvTend
+  salHorzMixTend:  # Salinity Horizontal Mixing Tendency
+    MPAS  : {name : activeTracerHorMixTendency_salinityHorMixTendency}
+    units : 1/s
+    ctgy  : salMixTend
+  salVertMixTend:  # Salinity Vertical Mixing Tendency
+    MPAS  : {name : activeTracerVertMixTendency_salinityVertMixTendency}
+    units : 1/s
+    ctgy  : salMixTend
+  salNonlocalTend:  # Salinity Nonlocal Tendency
+    MPAS  : {name : activeTracerNonLocalTendency_salinityNonLocalTendency}
+    units : 1/s
+    ctgy  : salMixTend
+  salSurfFluxTend:  # Salinity Surface Flux Tendency
+    MPAS  : {name : activeTracerSurfaceFluxTendency_salinitySurfaceFluxTendency}
+    units : 1/s
+    ctgy  : salSurfTend
+  salFrazilTend:  # Salinity Frazil Tendency
+    MPAS  : {name : frazilSalinityTendency}
+    units : 1/s
+    ctgy  : salSurfTend
+  tempAdvTend:  # Temperature Total Advection Tendency
+    units : degC/s
+  tempMixTend:  # Temperature Total Mixing Tendency
+    units : degC/s
+  tempSurfTend:  # Temperature Total Surface Tendency
+    units : degC/s
+  salAdvTend:  # Salinity Total Advection Tendency
+    units : 1/s
+  salMixTend:  # Salinity Total Mixing Tendency
+    units : 1/s
+  salSurfTend:  # Salinity Total Surface Tendency
+    units : 1/s

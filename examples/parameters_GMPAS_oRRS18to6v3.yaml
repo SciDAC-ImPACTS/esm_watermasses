@@ -1,0 +1,74 @@
+# Postprocessing and water mass analysis parameters file for 20210421_sim7_CORE_18to6v3 (GMPASHR)
+#
+#
+# ---------- Run details ------------------------------------------------------
+# -----------------------------------------------------------------------------
+run:
+  model_name: MPAS
+  short_name: GMPASHR
+  mesh_name: oRRS18to6v3
+  long_name: 20210421_sim7_CORE_18to6v3
+  prefix: hist.am
+  monthly_name: timeSeriesStatsMonthly
+  highfreq_name: highFrequencyOutput
+  ocean_name: mpaso
+  seaice_name: mpassi
+  mesh_file: /path/to/oRRS18to6v3.171116.nc  # Update path
+  results_path: [
+    /path/to,                                # Update path
+    [run_001_010, run_011_020, run_021_030, run_031_040, run_041_050, run_051_060]
+  ]
+  save_path: /path/to/GMPASHR                # Update path
+  bbox: [-99, 44, -35, 84]
+
+# ---------- Masking details --------------------------------------------------
+# -----------------------------------------------------------------------------
+masking:
+  calc_amoc: True
+  mask_file:
+    /path/to/oRRS18to6v3_transformationbudgetmasks20250916.nc  # Update path
+  region_transects_file: regionTransects_oRRS18to6v3
+  regions: [
+    Atlantic Ocean, Labrador Sea, Irminger Sea,
+    Iceland-Rockall, Irminger-Iceland Basins, Nordic Seas
+  ]
+  transects: [
+    Barents Sea, Davis Strait, Denmark Strait, Fram Strait,
+    Hudson Bay, Iceland-Faroe Ridge, North Sea, OSNAP East,
+    OSNAP East-Reykjanes, OSNAP West, SAMBA
+  ]
+  transectVars: [
+    layerThickness, seaSurfaceHeight, mixedLayerDepth, density, temperature, salinity,
+    velocityNormalResolved, tempHorzAdvFlux, salHorzAdvFlux
+  ]
+
+# ---------- Binning details --------------------------------------------------
+# -----------------------------------------------------------------------------
+binning:
+  temperature: [-2.0, 13.0, 0.20]
+  salinity:    [33.0, 35.7, 0.02]
+  density:     [26.5, 28.2, 0.01]
+
+# ---------- Coordinate names -------------------------------------------------
+# -----------------------------------------------------------------------------
+coordinates: [
+  nCells, nEdges, nVertices, nVertLevels, lonCell ,latCell, lonEdge, latEdge,
+  lonVertex, latVertex, latMOC, dvEdge, areaCell, refBottomDepth,
+  edgesOnCell, cellsOnEdge, verticesOnEdge, edgesOnVertex, maxLevelCell
+  ]
+
+# ---------- Ocean variable names ---------------------------------------------
+# -----------------------------------------------------------------------------
+variables_HF: [mixedLayerDepth]
+variables: [
+  layerThickness, seaSurfaceHeight, mixedLayerDepth, iceFraction, iceVolume,
+  windStressZonal, windStressMeridional, density, temperature, salinity,
+  velocityZonalResolved, velocityMeridionalResolved, velocityNormalResolved, mocResolved,
+  shortWaveHeatFlux, longWaveUpHeatFlux, longWaveDownHeatFlux, latentHeatFlux,
+  sensibleHeatFlux, seaIceHeatFlux, evaporationFWFlux, rainFWFlux, snowFWFlux,
+  riverRunoffFWFlux, iceRunoffFWFlux, seaIceFWFlux, seaIceSalinityFlux, salinityRestoring,
+  tempHorzAdvTend, tempVertAdvTend, tempHorzMixTend, tempVertMixTend, tempNonlocalTend,
+  tempHorzAdvFlux, tempSurfFluxTend, tempShortWavTend,
+  salHorzAdvTend, salVertAdvTend, salHorzMixTend, salVertMixTend, salNonlocalTend,
+  salHorzAdvFlux, salSurfFluxTend
+]

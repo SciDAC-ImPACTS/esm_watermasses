@@ -1,0 +1,51 @@
+# Postprocessing and water mass analysis parameters file for 20240815.testPOPg16-IAF.anvil (GPOPLR)
+# 
+#
+# ---------- Run details ------------------------------------------------------
+# -----------------------------------------------------------------------------
+run:
+  model_name: POP
+  short_name: GPOPLR
+  mesh_name: gx1v6
+  long_name: 20240815.testPOPg16-IAF.anvil
+  prefix: pop.h
+  mesh_file: /path/to/20240815.testPOPg16-IAF.anvil.pop.h.0001-01.nc  # Update path
+  results_path: /path/to/pop_cice_data                                # Update path
+  save_path: /path/to/GPOPLR                                          # Update path
+  bbox: [-99, 44, -35, 84]
+
+# ---------- Masking details --------------------------------------------------
+# -----------------------------------------------------------------------------
+masking:
+  mask_file: /path/to/gx1v6_transformationbudgetmasks20241021.nc  # Update path
+  region_transects_file: regionTransects_gx1v6
+  regions: [
+    Atlantic Ocean, Labrador Sea, Irminger Sea,
+    Iceland-Rockall, Irminger-Iceland Basins, Nordic Seas
+  ]
+
+# ---------- Binning details --------------------------------------------------
+# -----------------------------------------------------------------------------
+binning:
+  temperature: [-2.0, 13.0, 0.20]
+  salinity:    [33.0, 35.7, 0.02]
+  density:     [26.5, 28.2, 0.01]
+
+# ---------- Coordinate names -------------------------------------------------
+# -----------------------------------------------------------------------------
+coordinates: [
+  lonCell, latCell, lonEdge, latEdge, latMOC, angle,
+  dxEdge, dyEdge, areaCell, refBottomDepth, layerThickness
+]
+
+# ---------- Ocean variable names ---------------------------------------------
+# -----------------------------------------------------------------------------
+variables: [
+  mixedLayerDepth, iceFraction, mocTotal,
+  totalHeatFlux, shortWave, longWaveUp, longWaveDown, sensible, seaIceHeat,
+  totalFreshwaterFlux, evaporation, precipitation, riverRunoff, iceRunoff, seaIceFW,
+  seaIceSalinity, salinityRestoring, density, temperature, salinity,
+  velocityZonalResolved, velocityMeridionalResolved,
+  velocityZonalGM, velocityMeridionalGM,
+  velocityZonalSubmeso, velocityMeridionalSubmeso,
+]
