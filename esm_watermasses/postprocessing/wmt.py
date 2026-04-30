@@ -1,6 +1,6 @@
 from fastjmd95 import drhodt, drhods
 
-from wmtr.config.loader import load_config
+from esm_watermasses.config.loader import load_config
 
 
 def build_wmt_fluxes(data_in):
