@@ -1,5 +1,4 @@
 from datetime import timedelta
-from dateutil.parser import parse
 import numpy as np
 import xarray as xr
 
@@ -45,6 +44,10 @@ def load_variables(datecode, params, coords, prefix='timeMonthly_avg_'):
     definitions = load_config('variable_metadata')['variables']
     run_vars = params['run']
     model = run_vars['model_name']
+    if 'masking' in params:
+        transectTypes = ['region']
+        if 'region_transects_file' in params['masking']:
+            transectTypes.append('transect')
 
     # Load monthly ocean file by default, and get time
     filename = build_results_filename(datecode, run_vars)
@@ -109,11 +112,12 @@ def load_variables(datecode, params, coords, prefix='timeMonthly_avg_'):
                         velocity = True
                     else:
                         velocity = False
-                    for ctgy in ['region', 'transect']:
-                        data[ctgy][varName] = get_edge_fields[model](
-                            ctgy, array, coords, velocity=velocity,
+                    for transectType in transectTypes:
+                        data[transectType][varName] = get_edge_fields[model](
+                            transectType, array, coords, velocity=velocity,
                         )
-                if mask_vars['calc_amoc'] and 'Normal' in varName:
+                if (mask_vars['calc_amoc'] and 'Normal' in varName
+                    and 'transect' in transectTypes):
                     data['edge'][varName] = array.T
 
             # Store cell quantities
@@ -207,7 +211,8 @@ def _init_data(params):
         if params['masking']['calc_amoc']:
             data['edge'] = {}
         data['region'] = {}
-        data['transect'] = {}
+        if 'region_transects_file' in params['masking']:
+            data['transect'] = {}
     if any('moc' in var for var in params['variables']):
         data['transect'] = {}
 

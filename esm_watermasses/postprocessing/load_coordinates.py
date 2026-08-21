@@ -1,13 +1,9 @@
-import os
-from itertools import pairwise, zip_longest
-
 import numpy as np
 import xarray as xr
-from tqdm import tqdm
 
 from esm_watermasses.config.loader import load_config
 from esm_watermasses.postprocessing import transects_MPAS, transects_POP
-from esm_watermasses.postprocessing.utilities import build_results_filename, stack_arrays
+from esm_watermasses.postprocessing.utilities import build_results_filename
 
 
 def load_coords(params):
@@ -188,15 +184,18 @@ def _build_transect_masks_from_regions(coords, params):
     # Get transects
     model = params['run']['model_name']
     mask_vars = params['masking']
-    filename = mask_vars['region_transects_file']
-    transectNames = mask_vars['transects'] if 'transects' in mask_vars else None
+    filename, transectNames = None, None
+    if 'region_transects_file' in mask_vars:
+        filename = mask_vars['region_transects_file']
+        if 'transects' in mask_vars:
+            transectNames = mask_vars['transects']
     if model == 'MPAS':
         coords = transects_MPAS.get_transect_masks_from_regions(
-            coords, filename, transectNames=transectNames,
+            coords, regionTransectFile=filename, transectNames=transectNames,
         )
     elif model == 'POP':
         coords = transects_POP.get_transect_masks_from_regions(
-            coords, filename, transectNames=transectNames,
+            coords, regionTransectFile=filename, transectNames=transectNames,
         )
     else:
         raise ValueError(f'Invalid model identifier: {model}')

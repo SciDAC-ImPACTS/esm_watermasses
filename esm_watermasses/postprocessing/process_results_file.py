@@ -89,7 +89,7 @@ def process_results_file(paramsFile, datecode, coordsFile=None):
     )
 
     # Build transect outputs
-    if 'masking' in params:
+    if 'masking' in params and 'region_transects_file' in params['masking']:
         if params['masking']['calc_amoc']:
             data['transect']['mocDensity'] = calc_MOC_density(data, coords)
         ds['transect'] = build_outputs.build_output_transect(

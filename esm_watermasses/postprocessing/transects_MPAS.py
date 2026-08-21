@@ -5,7 +5,8 @@ from esm_watermasses.config.loader import load_config
 from esm_watermasses.postprocessing import utilities
 
 
-def get_transect_masks_from_regions(coords, regionTransectFile, regionNames=None, transectNames=None):
+def get_transect_masks_from_regions(
+        coords, regionTransectFile=None, regionNames=None, transectNames=None):
     """
     Get transect masks from region masks
 
@@ -15,10 +16,13 @@ def get_transect_masks_from_regions(coords, regionTransectFile, regionNames=None
         Dataset of coordinate variables
 
     regionTransectFile : str
-        Name of region transect config file (see config dir)
+        Name of region transect config file (see config dir, default no transects)
 
     regionNames : list or tuple
         List of region names (default use regionNames in coords)
+
+    transectNames : list or tuple
+        List of transect names (default use transectNames in regionTransectFile)
 
     Returns
     -------
@@ -32,29 +36,24 @@ def get_transect_masks_from_regions(coords, regionTransectFile, regionNames=None
     else:
         regionList = regionNames
 
-    # Load region transect params
-    regionTransects = load_config(regionTransectFile)
-
     # Unpack coordinate variables
-    lonEdge = coords.lonEdge.values
-    latEdge = coords.latEdge.values
     dvEdge = coords.dvEdge.values
     cellsOnEdge = coords.cellsOnEdge.values
     verticesOnEdge = coords.verticesOnEdge.values
     edgesOnVertex = coords.edgesOnVertex.values
 
     # Initialize edge masks dict
-    edgeMasks = {'region': {}, 'transect': {}}
+    edgeMasks = {'region': {}}
+
+    # Init transect-specific variables
+    if regionTransectFile is not None:
+        regionTransects = load_config(regionTransectFile)
+        lonEdge = coords.lonEdge.values
+        latEdge = coords.latEdge.values
+        edgeMasks['transect'] = {}
 
     # Loop through regions
     for regionName in regionList:
-
-        # Get regionParams
-        try:
-            regionParams = regionTransects[regionName]
-        except KeyError:
-            msg = f'No entry for region {regionName} found in regionTransectFile'
-            raise KeyError(msg)
 
         # Get edge indices and signs bounding region, and sort edges
         regionCellMask = coords.regionCellMasks.sel(regionNames=regionName).values
@@ -72,18 +71,26 @@ def get_transect_masks_from_regions(coords, regionTransectFile, regionNames=None
             'dvRegion': dvEdge[edges],
         }
 
+        # If regionTransectFile not provide, skip transect definitions
+        if regionTransectFile is None or regionName not in regionTransects:
+            continue
+
+        # Get transect definitions
+        transects = regionTransects[regionName]['transects']
+        reverseOrder = regionTransects[regionName]['reverseOrder']
+
         # Split boundary into discrete segments
         index = np.split(index, np.where(index == -1)[0][1:])
 
         # Get reverseOrder for each segment and convert from T/F to -1/1
-        orders = -np.array(regionParams['reverseOrder']).astype(int)
+        orders = -np.array(reverseOrder).astype(int)
         orders[orders >= 0] = 1
 
         # For each segment, remove -1 separator and reverse order 
         index = [idx[idx >= 0][::order] for idx, order in zip(index, orders)]
 
         # For each transect, combine requested sections and apply sign change
-        for transectName, transectParams in regionParams['transects'].items():
+        for transectName, transectParams in transects.items():
             if transectName in transectNames or transectNames is None:
 
                 # Get transect indices, edges, and signs
